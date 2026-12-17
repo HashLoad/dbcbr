@@ -157,8 +157,21 @@ begin
 end;
 
 procedure TCatalogMetadataAbstract.SetFieldType(var AColumnMIK: TColumnMIK);
+var
+  LFieldType: TFieldType;
+  LTableName: String;
 begin
-  AColumnMIK.FieldType := FFieldType[Trim(AColumnMIK.TypeName)];
+  if FFieldType.TryGetValue(Trim(AColumnMIK.TypeName), LFieldType) then
+    AColumnMIK.FieldType := LFieldType
+  else
+  begin
+    LTableName := '';
+    if Assigned(AColumnMIK.Table) then
+      LTableName := AColumnMIK.Table.Name + '.';
+    raise Exception.CreateFmt('Tipo de dados "%s" da coluna "%s%s" não mapeado no DBCBr. ' +
+      'Inclua o tipo na lista de tipos do driver (CreateFieldTypeList).',
+      [AColumnMIK.TypeName, LTableName, AColumnMIK.Name]);
+  end;
 end;
 
 procedure TCatalogMetadataAbstract.SetConnection(const Value: IDBConnection);

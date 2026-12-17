@@ -85,29 +85,57 @@ begin
     FFieldType.Add('BINARY', ftSmallint);
     FFieldType.Add('BIT', ftSmallint);
     FFieldType.Add('BLOB', ftMemo);
-    FFieldType.Add('Boolean', ftBoolean);
+    FFieldType.Add('BOOL', ftBoolean);
+    FFieldType.Add('BOOLEAN', ftBoolean);
     FFieldType.Add('CHAR', ftFixedChar);
     FFieldType.Add('CARACTER', ftFixedChar);
     FFieldType.Add('DATE', ftDate);
     FFieldType.Add('DATETIME', ftDateTime);
+    FFieldType.Add('DEC', ftBCD);
     FFieldType.Add('DECIMAL', ftBCD);
+    FFieldType.Add('DOUBLE', ftExtended);
     FFieldType.Add('DOUBLE PRECISION', ftExtended);
+    FFieldType.Add('ENUM', ftString);
+    FFieldType.Add('FIXED', ftBCD);
     FFieldType.Add('FLOAT', ftFloat);
     FFieldType.Add('FLOAT4', ftFloat);
     FFieldType.Add('FLOAT8', ftFloat);
+    FFieldType.Add('GEOMETRY', ftBlob);
+    FFieldType.Add('GEOMETRYCOLLECTION', ftBlob);
     FFieldType.Add('INT', ftInteger);
     FFieldType.Add('INTEGER', ftInteger);
     FFieldType.Add('INT1', ftSmallint);
     FFieldType.Add('INT2', ftSmallint);
+    FFieldType.Add('INT3', ftInteger);
+    FFieldType.Add('INT4', ftInteger);
+    FFieldType.Add('INT8', ftLargeint);
+    FFieldType.Add('JSON', ftWideMemo);
+    FFieldType.Add('LINESTRING', ftBlob);
+    FFieldType.Add('LONGBLOB', ftBlob);
+    FFieldType.Add('LONGTEXT', ftWideMemo);
+    FFieldType.Add('MEDIUMBLOB', ftBlob);
+    FFieldType.Add('MEDIUMINT', ftInteger);
+    FFieldType.Add('MEDIUMTEXT', ftWideMemo);
+    FFieldType.Add('MULTILINESTRING', ftBlob);
+    FFieldType.Add('MULTIPOINT', ftBlob);
+    FFieldType.Add('MULTIPOLYGON', ftBlob);
     FFieldType.Add('NCHAR', ftFixedWideChar);
     FFieldType.Add('NVARCHAR', ftWideString);
     FFieldType.Add('VARCHAR', ftString);
     FFieldType.Add('REAL', ftFloat);
     FFieldType.Add('NUMERIC', ftFloat);
     FFieldType.Add('TEXT', ftWideMemo);
+    FFieldType.Add('TINYBLOB', ftBlob);
+    FFieldType.Add('TINYINT', ftSmallint);
+    FFieldType.Add('TINYTEXT', ftWideMemo);
     FFieldType.Add('SMALLINT', ftSmallint);
     FFieldType.Add('TIMESTAMP', ftTimeStamp);
     FFieldType.Add('TIME', ftTime);
+    FFieldType.Add('POINT', ftBlob);
+    FFieldType.Add('POLYGON', ftBlob);
+    FFieldType.Add('SET', ftString);
+    FFieldType.Add('VARBINARY', ftBlob);
+    FFieldType.Add('YEAR', ftSmallint);
   end;
 end;
 
@@ -541,7 +569,7 @@ begin
             '                                                         and kc.constraint_schema = database() ' +
             '                                                         and rc.constraint_schema = database() ' +
             ' where (rc.table_name in(' + QuotedStr(ATableName) + ')) ' +
-            ' and   (rc.table_schema = database()) ' +
+            ' and   (rc.constraint_schema = database()) ' +
             ' order by rc.constraint_name, kc.position_in_unique_constraint';
 end;
 
